@@ -25,8 +25,7 @@ http.createServer(async (req, res) => {
     try { req.body = corpo && /json/.test(req.headers['content-type'] || '') ? JSON.parse(corpo) : corpo; } catch { req.body = corpo; }
     res.status = c => { res.statusCode = c; return res; };
     res.json = o => { if (!res.getHeader('Content-Type')) res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(o)); return res; };
-    const mod = await import(pathToFileURL(arq).href);
-    try { return await mod.default(req, res); } catch (e) { console.error(e); res.statusCode = 500; return res.end('{}'); }
+    try { const mod = await import(pathToFileURL(arq).href); return await mod.default(req, res); } catch (e) { console.error(e); res.statusCode = 500; return res.end('{}'); }
   }
   p = REWRITES[p] || p;
   if (p.endsWith('/')) p += 'index';

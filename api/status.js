@@ -1,10 +1,11 @@
 // GET /api/status?id=<transação> — consulta o gateway e devolve só o status (paid | pending | failed | expired).
 import { consultar, mapearStatus } from './_lib/gateway.js';
-import { semCache } from './_lib/util.js';
+import { semCache, excedeu, ipDe } from './_lib/util.js';
 
 export default async function handler(req, res) {
   semCache(res);
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).json({ erro: 'Método não permitido' }); }
+  if (excedeu('s' + ipDe(req), 90, 60e3)) return res.status(429).json({ status: 'pending' });
   const id = String(req.query?.id || '');
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) return res.status(400).json({ status: 'invalid' });
   try {

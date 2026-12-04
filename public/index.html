@@ -9,15 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Otimização Vturb (player de vídeo da prova social) — o preload de cada gênero é injetado dinamicamente pelo JS assim que a pessoa responde a 1ª pergunta, pra não baixar os dois vídeos à toa -->
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
-<!-- smartplayer.js: removido preload — só carrega quando chegar no paywall (economia 120KB no first paint) -->
 <link rel="dns-prefetch" href="https://cdn.converteai.net">
 <link rel="dns-prefetch" href="https://scripts.converteai.net">
 <link rel="dns-prefetch" href="https://images.converteai.net">
 <link rel="dns-prefetch" href="https://license.vturb.com">
 
-<!-- Persistência de UTMs: salva na primeira visita e recupera se a URL perder -->
 <script>
 (function(){
   try {
@@ -72,19 +69,16 @@ svg { display: block; }
 
 .shell { max-width: 480px; margin: 0 auto; padding: 0 20px 20px; min-height: 100vh; }
 
-/* topo */
 .topo { padding: 18px 0 0; display: flex; align-items: center; justify-content: space-between; }
 .topo-logo { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; color: #B5395A; }
 .topo-seguro { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #3A6B4E; background: #E8F8EA; border: 1px solid #B8DFCC; border-radius: 20px; padding: 4px 10px 4px 8px; }
 
-/* progresso */
 .prog { padding: 16px 0 0; display: none; }
 .prog.vis { display: block; }
 .prog-linha { display: flex; justify-content: flex-end; font-size: 12.5px; color: #9A9490; margin-bottom: 7px; }
 .prog-trilha { height: 5px; background: #EDE5DF; border-radius: 3px; overflow: hidden; }
 .prog-fill { height: 100%; background: linear-gradient(90deg,#B5395A,#D4537E); border-radius: 3px; transition: width .5s cubic-bezier(.4,0,.2,1); }
 
-/* telas */
 .tela { display: none; padding-top: 26px; }
 .tela.ent { display: block; animation: deslizar .38s cubic-bezier(.4,0,.2,1) both; }
 .tela.sai { animation: sairEsq .28s cubic-bezier(.4,0,.2,1) both; }
@@ -94,7 +88,6 @@ svg { display: block; }
 @keyframes aparecer { from{opacity:0;transform:scale(.94)} to{opacity:1;transform:scale(1)} }
 @media (prefers-reduced-motion: reduce) { .tela.ent, .tela.sai { animation:none; } }
 
-/* tipografia */
 .titulo { font-size: clamp(25px,7vw,32px); font-weight: 700; line-height: 1.3; margin-bottom: 14px; color: #1C1C1E; }
 .titulo em { font-style: normal; color: #B5395A; }
 .subtitulo { font-size: 16px; color: #4A4A4F; line-height: 1.6; margin-bottom: 22px; }
@@ -102,7 +95,6 @@ svg { display: block; }
 .q-txt { font-size: clamp(22px,6vw,27px); font-weight: 700; line-height: 1.34; color: #1C1C1E; margin-bottom: 6px; }
 .q-dica { font-size: 16px; color: #9A9490; line-height: 1.5; margin-bottom: 20px; }
 
-/* opções lista */
 .opcoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 6px; }
 .op { width: 100%; background: #fff; border: 1.5px solid #EDE5DF; border-radius: 14px; padding: 17px 18px; font-size: 17px; color: #1C1C1E; font-family: 'Poppins', sans-serif; cursor: pointer; text-align: left; line-height: 1.4; display: flex; align-items: center; gap: 13px; transition: border-color .16s, background .16s, transform .1s; -webkit-appearance: none; }
 .op:active { transform: scale(.98); }
@@ -112,7 +104,6 @@ svg { display: block; }
 .op.sel .op-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 .op-emoji { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; object-fit: cover; background: #F5F0EC; }
 
-/* opções grid (com ícone) */
 .opcoes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
 .op-g { background: #fff; border: 1.5px solid #EDE5DF; border-radius: 14px; padding: 18px 12px; font-size: 15px; font-weight: 500; color: #1C1C1E; font-family: 'Poppins', sans-serif; cursor: pointer; text-align: center; line-height: 1.4; transition: border-color .16s, background .16s, transform .1s; -webkit-appearance: none; display: flex; flex-direction: column; align-items: center; gap: 9px; }
 .op-g:active { transform: scale(.97); }
@@ -128,18 +119,15 @@ svg { display: block; }
 .opcoes-grid-pessoas .op-icon-foto { width: 80px; height: 80px; }
 .sec-label { font-size: 12px; font-weight: 600; color: #9A9490; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; margin-top: 6px; }
 
-/* cards de sexo — coluna única, maiores */
 .opcoes-sexo { display: flex; flex-direction: column; gap: 14px; margin-bottom: 10px; }
 .op-g-sexo { flex-direction: row !important; justify-content: flex-start !important; text-align: left !important; padding: 22px 24px !important; gap: 20px !important; border-radius: 18px !important; }
 .op-g-sexo.sel { box-shadow: 0 0 0 2px #B5395A; }
 .op-icon-foto-sexo { width: 96px !important; height: 96px !important; flex-shrink: 0; }
 .op-g-sexo-txt { font-size: 18px !important; font-weight: 600; }
 
-/* cards genéricos */
 .card { background: #fff; border: 1.5px solid #EDE5DF; border-radius: 16px; padding: 15px 16px; margin-bottom: 14px; }
 .card-ouro { border-color: #E8C870; background: #FEFBF0; }
 
-/* depoimento */
 .dep-aspas { font-size: 22px; line-height: 1; color: #F2A8BF; font-family: Georgia, serif; margin-bottom: 2px; }
 .dep-texto { font-style: italic; font-size: 14px; color: #3A3A3F; line-height: 1.5; margin-bottom: 10px; }
 .dep-autor { display: flex; align-items: center; gap: 10px; }
@@ -152,26 +140,22 @@ svg { display: block; }
 .garantias li { display: flex; align-items: center; gap: 11px; font-size: 17px; color: #4A4A4F; line-height: 1.4; }
 .g-icon { width: 26px; height: 26px; border-radius: 50%; background: #FDF0F4; border: 1.5px solid #F2A8BF; display: flex; align-items: center; justify-content: center; color: #B5395A; flex-shrink: 0; }
 
-/* botão base — agora sempre no fluxo normal, nunca fixo */
 .btn { width: 100%; background: #B5395A; color: #fff; border: none; border-radius: 15px; padding: 18px 24px; font-size: 17px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; letter-spacing: .01em; transition: background .16s, transform .1s, opacity .2s; -webkit-appearance: none; margin-top: 4px; }
 .btn:hover { background: #99304D; }
 .btn:active { transform: scale(.98); }
 .btn:disabled { background: #D8B6C0; cursor: not-allowed; opacity: .85; }
 .btn.sec { background: transparent; color: #8A8A8E; border: none; font-weight: 500; text-decoration: underline; padding: 10px; }
 
-/* prova social / interstitial */
 .prova-wrap { text-align: center; padding: 24px 0 6px; }
 .prova-icon { display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
 .prova-txt { font-size: clamp(21px,5.8vw,26px); font-weight: 700; line-height: 1.4; color: #1C1C1E; margin-bottom: 12px; }
 .prova-sub { font-size: 17px; color: #6B6B6B; line-height: 1.65; margin-bottom: 6px; }
 .prova-fonte { font-size: 13px; color: #B0AAA5; }
 
-/* captura nome */
 .input-nome { width: 100%; font-size: 18px; padding: 16px 18px; border: 1.5px solid #EDE5DF; border-radius: 14px; font-family: 'Poppins', sans-serif; color: #1C1C1E; background: #fff; margin-bottom: 16px; }
 .input-nome:focus { outline: none; border-color: #B5395A; }
 .input-nome::placeholder { color: #B0AAA5; }
 
-/* loading */
 .loading-centro { text-align: center; padding: 26px 0 8px; }
 .load-msg { font-size: 19px; font-weight: 600; line-height: 1.4; padding: 0 6px; }
 .load-bars { display: flex; flex-direction: column; gap: 22px; margin-top: 24px; }
@@ -183,7 +167,6 @@ svg { display: block; }
 .load-reveal .ic-big { width: 68px; height: 68px; border-radius: 50%; background: #E8F8EA; color: #079D21; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
 .load-reveal .txt { font-size: 22px; font-weight: 700; margin-bottom: 22px; line-height: 1.35; }
 
-/* modal (perguntas + aviso durante o loading) — centralizado */
 .modal-overlay { position: fixed; inset: 0; background: rgba(28,28,30,.5); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; }
 .modal-overlay.vis { display: flex; animation: fadeIn .2s ease both; }
 .modal-box { background: #fff; border-radius: 22px; padding: 28px 24px; width: 100%; max-width: 380px; text-align: center; animation: aparecer .28s cubic-bezier(.4,0,.2,1) both; }
@@ -196,7 +179,6 @@ svg { display: block; }
 .modal-aviso-txt { font-size: 16px; color: #3A3A3F; line-height: 1.55; margin-bottom: 16px; font-weight: 500; }
 .modal-privacidade { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 12.5px; color: #6B6B6B; margin-bottom: 18px; }
 
-/* pills + caixa mistério + confiança (intro) */
 .pills-row { display: flex; gap: 10px; margin: 16px 0 24px; }
 .pill { flex: 1; background: #FDF0F4; border: 1px solid #F2A8BF; border-radius: 12px; padding: 11px 8px; text-align: center; font-size: 12.5px; color: #8A2E4D; font-weight: 600; line-height: 1.35; }
 .mystery-wrap { position: relative; width: 186px; height: 214px; margin: 4px auto 26px; }
@@ -207,12 +189,10 @@ svg { display: block; }
 .trust-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 0; padding-top: 18px; border-top: 1px solid #EDE5DF; }
 .trust-item { font-size: 12px; color: #8A8A8E; display: flex; align-items: center; gap: 5px; }
 
-/* prova0 stats */
 .stats-row { display: flex; flex-direction: column; gap: 13px; margin: 18px 0 6px; }
 .stat-item { display: flex; align-items: center; gap: 12px; font-size: 16px; color: #3A3A3F; line-height: 1.5; }
 .stat-icon { width: 36px; height: 36px; border-radius: 50%; background: #FDF0F4; color: #B5395A; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-/* carrossel "em destaque" */
 .destaque-wrap { display: flex; align-items: stretch; width: 100%; overflow: hidden; margin-top: 8px; padding-top: 18px; border-top: 1px solid #EDE5DF; }
 .destaque-label { flex-shrink: 0; padding-right: 14px; margin-right: 14px; border-right: 1px solid #DDD5CD; display: flex; align-items: center; font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: #9CA8BC; text-align: right; line-height: 1.35; letter-spacing: .02em; }
 .destaque-scroll { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent); mask-image: linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent); }
@@ -222,7 +202,6 @@ svg { display: block; }
 .destaque-item img { height: 20px; width: auto; display: block; filter: grayscale(1); opacity: .55; }
 @keyframes destaque-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-/* filtrando */
 .filtrando-badge { display: inline-flex; align-items: center; gap: 8px; background: #FDF0F4; color: #B5395A; font-size: 12.5px; font-weight: 600; padding: 7px 15px; border-radius: 20px; margin-bottom: 22px; }
 .filtrando-dot { width: 7px; height: 7px; border-radius: 50%; background: #B5395A; animation: pulsar .8s infinite; }
 .filtrando-visual { width: 100%; margin: 0 auto 22px; height: 62px; display: flex; align-items: center; justify-content: center; }
@@ -230,7 +209,6 @@ svg { display: block; }
 @keyframes varrerLupa { 0%,100%{transform:translateX(-20px) rotate(-8deg)} 50%{transform:translateX(20px) rotate(8deg)} }
 @keyframes pulsar { 0%,100%{opacity:1} 50%{opacity:.3} }
 
-/* matches — foto em destaque */
 .matches-topo { text-align: center; margin-bottom: 20px; }
 .matches-titulo { font-size: 23px; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
 .matches-sub { font-size: 15px; color: #6B6B6B; }
@@ -247,7 +225,6 @@ svg { display: block; }
 .m-btn:active { transform: scale(.98); background: #067A1A; }
 .avisos-familia { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: #6B6B6B; line-height: 1.5; padding: 4px 4px 0; }
 
-/* ═══ CHAT — tela cheia, clone do WhatsApp ═══ */
 #tela-chat.ent { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; background: #ECE5DD; padding-top: 0 !important; animation: fadeIn .25s ease both; }
 .wa-full { width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; background: #ECE5DD; }
 .wa-header { background: #075E54; padding: 10px 12px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -278,7 +255,6 @@ svg { display: block; }
 .wa-bubble-resposta.chama-atencao { animation: pulsar-resp 1s ease-in-out infinite, aparecer .3s ease both; box-shadow: 0 6px 20px rgba(7,157,33,.4); }
 @keyframes pulsar-resp { 0%,100% { transform: scale(1); box-shadow: 0 6px 20px rgba(7,157,33,.4); } 50% { transform: scale(1.04); box-shadow: 0 10px 30px rgba(7,157,33,.6); } }
 
-/* paywall */
 .pay-match-preview { display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid #EDE5DF; border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; }
 .pay-match-preview img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .pay-multi-section { background: #fff; border: 1.5px solid #EDE5DF; border-radius: 14px; padding: 14px 14px 16px; margin-bottom: 16px; }
@@ -314,7 +290,6 @@ svg { display: block; }
 .metodos { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
 .met { background: #F5F0EC; border: 1px solid #EDE5DF; border-radius: 6px; padding: 3px 9px; font-size: 12px; color: #6B6B6B; font-weight: 500; }
 
-/* sucesso demo */
 .sucesso-caixa { text-align: center; padding: 24px 0 10px; }
 .sucesso-icon { width: 68px; height: 68px; border-radius: 50%; background: #E8F8EA; color: #079D21; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
 .sucesso-titulo { font-size: 22px; font-weight: 700; margin-bottom: 9px; }
@@ -327,11 +302,9 @@ svg { display: block; }
 .rodape-nota { text-align: center; font-size: 12.5px; color: #9A9490; margin-top: 10px; }
 .espaco { height: 10px; }
 
-/* toast de prova social */
 #toast { position: fixed; left: 16px; right: 16px; bottom: 18px; max-width: 448px; margin: 0 auto; background: #1C1C1E; color: #fff; font-size: 13.5px; font-weight: 500; padding: 12px 16px; border-radius: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transform: translateY(14px); transition: opacity .3s, transform .3s; z-index: 45; pointer-events: none; display: flex; align-items: center; gap: 9px; }
 #toast.vis { opacity: 1; transform: translateY(0); }
 
-/* botão pulsante (intro) */
 @keyframes pulsarBtn { 0%,100%{transform:scale(1)} 50%{transform:scale(1.045)} }
 .btn-pulsar { animation: pulsarBtn 1.7s ease-in-out infinite; letter-spacing:.03em; }
 .btn-pulsar:active { animation: none; transform: scale(.98); }
@@ -381,7 +354,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <div class="prog-trilha"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
   </div>
 
-  <!-- ═══════ INTRO ═══════ -->
   <div class="tela" id="tela-intro">
     <h1 class="titulo" style="text-align:center;line-height:1">Tem alguém perto de você<br>que também está<br><em>esperando uma chance.</em></h1>
 
@@ -406,7 +378,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ PROVA SOCIAL (logo após a intro) ═══════ -->
   <div class="tela" id="tela-prova0">
     <div class="titulo" style="font-size:clamp(21px,6vw,25px);text-align:center;margin-bottom:20px">Mais de 40 mil pessoas já encontraram companhia no Amor Maduro</div>
 
@@ -430,7 +401,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <button class="btn" onclick="abrirSexo()" style="margin-top:20px">Quero começar agora</button>
   </div>
 
-  <!-- ═══════ SEXO ═══════ -->
   <div class="tela" id="tela-sexo">
     <div class="q-txt">Antes de tudo, você é...</div>
     <div class="q-dica" style="margin-bottom:24px">Isso nos ajuda a encontrar as melhores conexões para você</div>
@@ -440,7 +410,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ BUSCA ═══════ -->
   <div class="tela" id="tela-busca">
     <div class="q-txt">E quem você quer conhecer?</div>
     <div class="q-dica" style="margin-bottom:24px">Temos perfis verificados dos dois lados esperando por você</div>
@@ -450,7 +419,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ IDADE ═══════ -->
   <div class="tela" id="tela-idade">
     <div class="q-txt">Qual é a sua faixa de idade?</div>
     <div class="q-dica" style="margin-bottom:20px">Escolha a opção que mais combina com você</div>
@@ -462,7 +430,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ SOLIDÃO ═══════ -->
   <div class="tela" id="tela-solidao">
     <div class="q-txt">Como você tem se sentido no dia a dia?</div>
     <div class="q-dica">Seja sincero(a) — isso nos ajuda a entender você melhor</div>
@@ -474,7 +441,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ PROVA SOCIAL 1 ═══════ -->
   <div class="tela" id="tela-prova1">
     <div class="prova-wrap">
       <div class="prova-icon"><img loading="lazy" decoding="async" src="img/icone-prova1-nao-sozinho.webp?tr=w-180,q-80" alt="" style="width:92px;height:92px;object-fit:contain;"></div>
@@ -485,7 +451,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <button class="btn" onclick="abrirInteresses()" style="margin-top:18px">Quero conhecer alguém</button>
   </div>
 
-  <!-- ═══════ INTERESSES ═══════ -->
   <div class="tela" id="tela-interesses">
     <div class="q-txt">O que faz parte do seu dia a dia?</div>
     <div class="q-dica">Escolha até 3 — isso ajuda a encontrar conversas naturais</div>
@@ -502,8 +467,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <button class="btn" id="btn-interesses" disabled onclick="proximoDeInteresses()" style="margin-top:14px">Já escolhi os meus</button>
   </div>
 
-  <!-- ═══════ FILTRANDO ═══════ -->
-  <!-- Troque o ícone da lupa pela imagem gerada (prompt 7) se quiser algo mais ilustrado -->
   <div class="tela" id="tela-filtrando">
     <div class="prova-wrap" style="padding-top:20px">
       <div class="filtrando-badge"><span class="filtrando-dot"></span>Filtrando agora</div>
@@ -514,7 +477,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <button class="btn" onclick="abrirRelacionamento()" style="margin-top:8px">Continuar</button>
   </div>
 
-  <!-- ═══════ RELACIONAMENTO ═══════ -->
   <div class="tela" id="tela-relacionamento">
     <div class="q-txt">O que você está buscando agora?</div>
     <div class="opcoes">
@@ -525,7 +487,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ PROVA SOCIAL 2 ═══════ -->
   <div class="tela" id="tela-prova2">
     <div class="prova-wrap">
       <div class="prova-icon"><img loading="lazy" decoding="async" src="img/icone-prova2-aliancas.webp?tr=w-180,q-80" alt="" style="width:92px;height:92px;object-fit:contain;"></div>
@@ -535,7 +496,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <button class="btn" onclick="abrirPersonalidade()" style="margin-top:18px">Quero ser o próximo a encontrar alguém</button>
   </div>
 
-  <!-- ═══════ PERSONALIDADE ═══════ -->
   <div class="tela" id="tela-personalidade">
     <div class="q-txt">Seus amigos descrevem você como…</div>
     <div class="opcoes">
@@ -546,7 +506,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ CALLBACK DE PERSONALIZAÇÃO ═══════ -->
   <div class="tela" id="tela-callback">
     <div class="prova-wrap" style="padding-top:20px">
       <div class="prova-icon"><img loading="lazy" decoding="async" src="img/icone-callback-alvo.webp?tr=w-180,q-80" alt="" style="width:92px;height:92px;object-fit:contain;"></div>
@@ -556,7 +515,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <button class="btn" onclick="abrirNome()" style="margin-top:8px">Quero saber o resultado</button>
   </div>
 
-  <!-- ═══════ NOME ═══════ -->
   <div class="tela" id="tela-nome">
     <div class="q-txt gen" data-tpl="Como você gostaria de ser chamado(a)?">Como você gostaria de ser chamado(a)?</div>
     <div class="q-dica">Assim vamos conhecendo você melhor</div>
@@ -564,7 +522,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <button class="btn" id="btn-nome" disabled onclick="proximoDeNome()">Pronto, continuar</button>
   </div>
 
-  <!-- ═══════ ONDE PREFERE ═══════ -->
   <div class="tela" id="tela-onde">
     <div class="q-txt">De onde você prefere conhecer alguém?</div>
     <div class="opcoes">
@@ -574,7 +531,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ LOADING — 3 barras + perguntas em popup centralizado ═══════ -->
   <div class="tela" id="tela-loading">
     <div class="loading-centro">
       <div class="load-msg">Preparando sua conexão personalizada</div>
@@ -600,7 +556,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ MATCHES ═══════ -->
   <div class="tela" id="tela-matches">
     <div class="matches-topo">
       <div class="matches-titulo" id="res-titulo">Encontramos alguém para você!</div>
@@ -614,7 +569,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <p class="rodape-nota">Todos os perfis são verificados e reais</p>
   </div>
 
-  <!-- ═══════ CHAT — tela cheia, clone do WhatsApp ═══════ -->
   <div class="tela" id="tela-chat">
     <div class="wa-full">
       <div class="wa-header">
@@ -639,7 +593,6 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <!-- ═══════ PAYWALL ═══════ -->
   <div class="tela" id="tela-pay">
     <div style="text-align:center;margin-bottom:18px;padding-top:6px">
       <span style="display:inline-flex;width:52px;height:52px;border-radius:50%;background:#FDF0F4;color:#B5395A;align-items:center;justify-content:center;margin-bottom:9px">
@@ -712,26 +665,24 @@ src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
     <p style="text-align:center;font-size:13px;color:#6B6B6B;line-height:1.5">Pagamento único • Acesso imediato</p>
   </div>
 
-</div><!-- /shell -->
-
+</div>
 <div id="modal-overlay" class="modal-overlay"></div>
 <div id="toast"></div>
 <audio id="audio-mulher" src="img/audio-mulher.mp3" preload="none"></audio>
 <audio id="audio-homem" src="img/audio-homem.mp3" preload="none"></audio>
 
 <script>
-// ═══════ ESTADO ═══════
+
 const S = { sexo:null, busca:null, idade:null, solidao:null, interesses:[], relac:null, pers:null, onde:null, nome:'', cidade:null, match:null };
 let LOCK = false;
 let telaAtual = null;
 
-// ═══════ CIDADE DO VISITANTE (cabeçalho da hospedagem, sem serviço externo) ═══════
 async function detectarCidade() {
   try {
     const r = await fetch('/api/geo');
     const d = await r.json();
     if (d && d.city) S.cidade = d.city;
-  } catch (e) { /* falha silenciosa — usa cidade padrão do perfil */ }
+  } catch (e) {  }
 }
 if ('requestIdleCallback' in window) requestIdleCallback(detectarCidade); else setTimeout(detectarCidade, 300);
 
@@ -740,7 +691,6 @@ function cidadeParaExibir() {
   return S.cidade || CIDADES_FALLBACK[Math.floor(Math.random() * CIDADES_FALLBACK.length)];
 }
 
-// ═══════ TOAST DE PROVA SOCIAL ═══════
 function mostrarToast(html) {
   const t = document.getElementById('toast');
   t.innerHTML = html;
@@ -750,8 +700,6 @@ function mostrarToast(html) {
 }
 const ICONE_TOAST_CORACAO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#F2668C"><path d="M12 21s-7.5-4.6-10-9.3C.5 8.6 2 5 5.5 5c2 0 3.4 1.2 4.5 2.7C11.1 6.2 12.5 5 14.5 5 18 5 19.5 8.6 22 11.7 19.5 16.4 12 21 12 21z"/></svg>';
 
-// ═══════ PERFIS ═══════
-// Pool de 10 avatares por sexo × faixa etária — A/B test: sorteia 3 ao mostrar matches
 const POOL_AVATARS = {
   h: {
     '<55':   ['img/avatars/homens-45-54/01.jpg','img/avatars/homens-45-54/02.jpg','img/avatars/homens-45-54/03.jpg','img/avatars/homens-45-54/04.jpg','img/avatars/homens-45-54/05.jpg','img/avatars/homens-45-54/06.jpg','img/avatars/homens-45-54/07.jpg','img/avatars/homens-45-54/08.jpg','img/avatars/homens-45-54/09.jpg','img/avatars/homens-45-54/10.jpg'],
@@ -770,7 +718,7 @@ function getFotosEIds() {
   const busca = S.busca || 'h';
   const faixa = S.idade || '55-64';
   const pool = (POOL_AVATARS[busca] && POOL_AVATARS[busca][faixa]) || POOL_AVATARS.h['55-64'];
-  // sorteia 3 das 10 — A/B test aleatório pra rotacionar todas
+
   const idx = [0,1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5).slice(0, 3);
   return idx.map(i => ({
     url: pool[i],
@@ -779,16 +727,15 @@ function getFotosEIds() {
   }));
 }
 
-// Idades por faixa etária escolhida pelo lead — perfis próximos à faixa real
 const IDADES_POR_FAIXA = {
-  '<55':    [[50,51,53],[50,52,54]],   // [feminino, masculino]
+  '<55':    [[50,51,53],[50,52,54]],
   '55-64':  [[56,59,62],[57,60,63]],
   '65-74':  [[66,69,72],[67,70,73]],
   '75+':    [[76,79,82],[77,80,83]]
 };
 function idadesDaFaixa() {
   const faixa = S.idade || '55-64';
-  const idx = S.busca === 'm' ? 0 : 1;          // buscando mulheres → idx 0, homens → idx 1
+  const idx = S.busca === 'm' ? 0 : 1;
   return (IDADES_POR_FAIXA[faixa] || IDADES_POR_FAIXA['55-64'])[idx];
 }
 
@@ -808,7 +755,6 @@ function getPerfis() {
   return base.map((p, i) => ({ ...p, idade: idades[i] }));
 }
 
-// ═══════ GÊNERO NO TEXTO ═══════
 function textoGenero(txt, sexo) {
   return txt.replace(/([A-Za-zÀ-ÿ]+)o\(a\)/g, (full, base) => sexo === 'm' ? base + 'a' : base + 'o');
 }
@@ -817,7 +763,6 @@ function aplicarGenero() {
   document.querySelectorAll('.gen').forEach(el => { el.textContent = textoGenero(el.dataset.tpl, sx); });
 }
 
-// ═══════ PROGRESSO (9 passos) ═══════
 function atualizarProg(n) {
   const prog = document.getElementById('prog');
   if (n >= 1 && n <= 9) {
@@ -829,14 +774,12 @@ function atualizarProg(n) {
   }
 }
 
-// ═══════ RESET DE SCROLL — reforçado para iOS Safari (teclado e imagens mexem no layout depois do primeiro reset) ═══════
 function resetScrollTopo() {
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 }
 
-// ═══════ TRANSIÇÃO DE TELA ═══════
 function trocarTela(id) {
   const atual = telaAtual ? document.getElementById(telaAtual) : null;
   if (atual && id !== telaAtual) {
@@ -861,7 +804,6 @@ function trocarTela(id) {
   if (atual && id !== telaAtual) setTimeout(trocar, 240); else trocar();
 }
 
-// ═══════ VOLTA DE ONDE PAROU — progresso do quiz fica no aparelho (72 h) ═══════
 const RETOMAR_TELA = {
   'tela-sexo': () => abrirSexo(), 'tela-busca': () => abrirBusca(), 'tela-idade': () => abrirIdade(), 'tela-solidao': () => abrirSolidao(),
   'tela-prova1': () => abrirProva1(), 'tela-interesses': () => abrirInteresses(), 'tela-filtrando': () => abrirRelacionamento(),
@@ -878,11 +820,11 @@ function salvarProgresso(id) {
 function lerGuardado(k) {
   try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v && v._ts && Date.now() - v._ts < 72 * 3600e3 ? v : null; } catch (_) { return null; }
 }
-// devolve true se mandou a pessoa para outro lugar (checkout / pagamento em aberto / upsell)
+
 function retomarFunil() {
   const qs = new URLSearchParams(location.search);
   if (qs.get('reset') === '1') { ['am_quiz', 'am_volta', 'am_aberto'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} }); return false; }
-  // só redireciona quem CHEGA de fora (anúncio, link, WhatsApp); quem toca "voltar" dentro do funil fica no quiz
+
   let interno = false;
   try { interno = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward' || (document.referrer && new URL(document.referrer).host === location.host); } catch (_) {}
   const destino = interno ? null : (lerGuardado('am_aberto') || lerGuardado('am_volta'));
@@ -901,7 +843,6 @@ function retomarFunil() {
   return false;
 }
 
-// ═══════ AUTO-AVANÇO (perguntas de resposta única — sem feedback, transição curta) ═══════
 function auto(key, val, el, proximaFn) {
   if (LOCK) return;
   LOCK = true;
@@ -912,7 +853,6 @@ function auto(key, val, el, proximaFn) {
   setTimeout(() => proximaFn(), 420);
 }
 
-// ═══════ MULTI-SELECT (interesses) ═══════
 function multi(el) {
   const sel = document.querySelectorAll('#opts-inter .sel');
   if (!el.classList.contains('sel') && sel.length >= 3) return;
@@ -925,7 +865,6 @@ function multi(el) {
   }
 }
 
-// ═══════ ABERTURA DE CADA TELA ═══════
 function abrirIntro() {
   atualizarProg(0);
   trocarTela('tela-intro');
@@ -933,7 +872,7 @@ function abrirIntro() {
 }
 function abrirProva0() { atualizarProg(0); trocarTela('tela-prova0'); track('Quiz_ProvaInicial'); }
 function iniciarQuiz() {
-  // A/B encerrado 29/11 — variante B (sem prova) venceu 4x em vendas, agora é 100% B
+
   abrirSexo();
 }
 function seloSeguroClick() {
@@ -1008,7 +947,6 @@ function proximoDeNome() {
 }
 function abrirOnde() { atualizarProg(9); trocarTela('tela-onde'); track('Quiz_Onde'); }
 
-// ═══════ LOADING — 3 barras + perguntas em popup centralizado ═══════
 function abrirLoading() {
   atualizarProg(0);
   trocarTela('tela-loading');
@@ -1084,7 +1022,6 @@ function fecharModalAviso() {
   }, 350);
 }
 
-// ═══════ MATCHES ═══════
 function abrirMatches() {
   montarMatches();
   trocarTela('tela-matches');
@@ -1094,13 +1031,13 @@ function abrirMatches() {
 }
 function textoLocalizacao() {
   if (S.cidade) return S.cidade;
-  const km = Math.floor(Math.random() * 8) + 1; // 1 a 8 km — usado só quando a cidade por IP não foi identificada
+  const km = Math.floor(Math.random() * 8) + 1;
   return `A ${km} km de você`;
 }
 function montarMatches() {
   const perfis = getPerfis();
-  const fotosSelecionadas = getFotosEIds(); // sorteia 3 das 10 — A/B test rotativo
-  // guarda pros 3 perfis visíveis + índices das 7 restantes (pros blurred do paywall)
+  const fotosSelecionadas = getFotosEIds();
+
   const busca = S.busca || 'h';
   const faixa = S.idade || '55-64';
   const poolCompleto = (POOL_AVATARS[busca] && POOL_AVATARS[busca][faixa]) || POOL_AVATARS.h['55-64'];
@@ -1114,7 +1051,7 @@ function montarMatches() {
     const cidade = textoLocalizacao();
     const primeiro = p.nome.split(' ')[0];
     const avatar = fotosSelecionadas[i];
-    // registra impressão pro A/B test (quais fotos foram vistas por quem)
+
     try { track('Match_Shown', { avatar_id: avatar.id, posicao: i+1, sexo_busca: S.busca, idade: S.idade }); } catch(_){}
     const c = document.createElement('div');
     c.className = 'm-card';
@@ -1139,7 +1076,7 @@ function montarMatches() {
       abrirChat();
     };
     c.querySelector('.m-btn').onclick = (e) => { e.stopPropagation(); abrirMatch('btn'); };
-    // card inteiro clicável (foto, nome, %, qualquer parte) — reduz dead clicks
+
     c.style.cursor = 'pointer';
     c.setAttribute('role', 'button');
     c.onclick = () => abrirMatch('card');
@@ -1147,7 +1084,6 @@ function montarMatches() {
   });
 }
 
-// ═══════ CHAT ═══════
 const PLAY_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8V4z"/></svg>';
 const PAUSE_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
 const BARRAS_AUDIO = [8,14,10,18,7,16,12,20,9,15,11,19,8,14,17,7,13,10,18,9,12,16,9,14];
@@ -1180,7 +1116,6 @@ function abrirChat() {
   document.getElementById('pay-match-nome').textContent = p.nome;
   document.getElementById('pay-match-info').textContent = `${p.idade} anos • ${p.cidade}`;
 
-  // busca mulheres → voz de match feminina; busca homens → voz de match masculina
   if (audioAtivo) { audioAtivo.pause(); audioAtivo.onended = null; audioAtivo.ontimeupdate = null; audioAtivo.onplay = null; audioAtivo.onpause = null; }
   audioAtivo = document.getElementById(S.busca === 'm' ? 'audio-mulher' : 'audio-homem');
   audioAtivo.currentTime = 0;
@@ -1201,14 +1136,14 @@ function abrirChat() {
   function horaAgora() { return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
 
   function liberarResposta() {
-    if (body.querySelector('.wa-bubble-resposta')) return; // já criado
+    if (body.querySelector('.wa-bubble-resposta')) return;
     const bolha = document.createElement('button');
     bolha.className = 'wa-bubble-resposta chama-atencao';
     bolha.innerHTML = `💬 Responder ${primeiro} agora`;
     bolha.onclick = abrirPay;
     body.appendChild(bolha);
     body.scrollTop = body.scrollHeight;
-    // Chama atenção: scroll suave + pulsa 4s
+
     setTimeout(() => {
       try { bolha.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(_){}
     }, 150);
@@ -1233,13 +1168,13 @@ function abrirChat() {
         setTimeout(() => { dig.classList.add('vis'); body.scrollTop = body.scrollHeight; setTimeout(proxMsg, 1500); }, 450);
       } else {
         const barras = BARRAS_AUDIO.map(h => `<span style="height:${h}px"></span>`).join('');
-        bolha.innerHTML = `<div class="wa-audio" onclick="tocarAudio()"><div class="wa-play" id="wa-play-icon">${PLAY_SVG}</div><div class="wa-onda" id="wa-onda-bars">${barras}</div><div class="wa-dur" id="wa-dur-txt">${S.busca === 'm' ? '0:10' : '0:11'}</div></div><div class="wa-hora">${horaAgora()}</div>`;
+        bolha.innerHTML = `<div class="wa-audio" onclick="tocarAudio()"><div class="wa-play" id="wa-play-icon">${PLAY_SVG}</div><div class="wa-onda" id="wa-onda-bars">${barras}</div><div class="wa-dur" id="wa-dur-txt">${S.busca === 'm' ? '0:14' : '0:18'}</div></div><div class="wa-hora">${horaAgora()}</div>`;
         body.insertBefore(bolha, dig);
         body.scrollTop = body.scrollHeight;
 
         audioAtivo.ontimeupdate = () => {
           const bars = document.querySelectorAll('#wa-onda-bars span');
-          const dur = audioAtivo.duration || (S.busca === 'm' ? 10 : 11);
+          const dur = audioAtivo.duration || (S.busca === 'm' ? 14 : 18);
           const restante = Math.max(0, Math.ceil(dur - audioAtivo.currentTime));
           const durTxt = document.getElementById('wa-dur-txt');
           if (durTxt) durTxt.textContent = '0:' + String(restante).padStart(2, '0');
@@ -1254,9 +1189,8 @@ function abrirChat() {
           const ic = document.getElementById('wa-play-icon'); if (ic) ic.innerHTML = PLAY_SVG;
           liberarResposta();
         };
-        audioAtivo.play().catch(() => { /* autoplay bloqueado pelo navegador — a pessoa pode tocar manualmente */ });
-        // Libera o botão de resposta JUNTO com o áudio. Quem quer ouvir ouve, quem quer pular pula.
-        // Resolve o caso em que autoplay bloqueia (iOS/Android) e o botão nunca aparecia.
+        audioAtivo.play().catch(() => {  });
+
         liberarResposta();
         idx++;
       }
@@ -1283,7 +1217,6 @@ function tocarAudio() {
   if (audioAtivo.paused) { audioAtivo.play().catch(() => {}); } else { audioAtivo.pause(); }
 }
 
-// ═══════ PAYWALL / TIMER ═══════
 let tvInterval;
 function iniciarTimer() {
   let s = 14 * 60 + 59;
@@ -1300,7 +1233,7 @@ function renderMultiMatch() {
   const grid = document.getElementById('pay-multi-grid');
   if (!sec || !grid || !S.perfisMostrados || !S.match) return;
   grid.innerHTML = '';
-  // 2 outros perfis que a pessoa viu (não o escolhido) → coloridos
+
   const outros = S.perfisMostrados.filter(p => p.avatar_id !== S.match.avatar_id).slice(0, 2);
   outros.forEach(p => {
     const d = document.createElement('div');
@@ -1308,7 +1241,7 @@ function renderMultiMatch() {
     d.innerHTML = '<img src="' + p.foto + '" alt="">';
     grid.appendChild(d);
   });
-  // 4 perfis blurred do mesmo pool
+
   const restantes = (S.fotosRestantes || []).slice(0, 4);
   restantes.forEach(url => {
     const d = document.createElement('div');
@@ -1316,7 +1249,7 @@ function renderMultiMatch() {
     d.innerHTML = '<img src="' + url + '" alt="">';
     grid.appendChild(d);
   });
-  // +N extras
+
   const totalExtra = 17 - outros.length - restantes.length;
   if (totalExtra > 0) {
     const plus = document.createElement('div');
@@ -1324,10 +1257,10 @@ function renderMultiMatch() {
     plus.textContent = '+' + totalExtra;
     grid.appendChild(plus);
   }
-  // cidade
+
   const cidadeEl = document.getElementById('pay-multi-cidade');
   if (cidadeEl && S.cidade) cidadeEl.textContent = S.cidade;
-  // online dinâmico 8-22 pra parecer mais real que número fixo
+
   const onlineEl = document.getElementById('pay-multi-online');
   if (onlineEl) onlineEl.textContent = 8 + Math.floor(Math.random() * 15);
   sec.style.display = 'block';
@@ -1335,7 +1268,6 @@ function renderMultiMatch() {
 }
 function abrirPay() { trocarTela('tela-pay'); mostrarVideoProva(); renderMultiMatch(); track('Quiz_Paywall'); }
 
-// ═══════ VÍDEO DE PROVA SOCIAL — troca por gênero de quem responde o quiz. Autoplay/play controlado no painel do Vturb. ═══════
 const videoJaInjetado = { mulher: false, homem: false };
 function mostrarVideoProva() {
   const genero = S.sexo === 'm' ? 'mulher' : 'homem';
@@ -1352,7 +1284,6 @@ function mostrarVideoProva() {
   }
 }
 
-// ═══════ ORDER BUMP — popup de oferta extra antes do checkout final ═══════
 function abrirCTAFinal() {
   const ov = document.getElementById('modal-overlay');
   ov.innerHTML = `<div class="modal-box">
@@ -1364,7 +1295,7 @@ function abrirCTAFinal() {
   </div>`;
   ov.classList.add('vis');
 }
-// ═══════ CHECKOUT — links reais + repasse de UTMs + fbc ═══════
+
 const CHECKOUT_BASICO  = '/base';
 const CHECKOUT_UPGRADE = '/up';
 
@@ -1386,12 +1317,12 @@ function getVarianteCheckout() {
 }
 
 function getFbcParaCheckout() {
-  // Tenta o cookie _fbc primeiro
+
   try {
     const match = document.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/);
     if (match) return decodeURIComponent(match[1]);
   } catch(_) {}
-  // Fallback: constrói do fbclid na URL atual
+
   const fbclid = new URLSearchParams(window.location.search).get('fbclid');
   if (fbclid) return `fb.1.${Date.now()}.${fbclid}`;
   return '';
@@ -1403,16 +1334,16 @@ function irParaCheckout(url) {
 
   const destino = new URL(url, location.origin);
   const atual = new URLSearchParams(location.search);
-  // UTMs e fbclid — usa persistência (URL → localStorage → cookie) pra não perder
+
   const utmsPersist = (typeof window.__getUTMs === 'function') ? window.__getUTMs() : {};
   ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","src","sck","gclid"].forEach(k=>{
     const v = atual.get(k) || utmsPersist[k];
     if (v && !destino.searchParams.has(k)) destino.searchParams.set(k, v);
   });
-  // fbc (Meta)
+
   const fbc = getFbcParaCheckout();
   if (fbc) destino.searchParams.set('fbc', fbc);
-  // Match data
+
   if (S.match && S.match.nome) {
     destino.searchParams.set('match', S.match.nome);
     if (S.match.foto)   destino.searchParams.set('matchFoto', S.match.foto);
@@ -1431,7 +1362,6 @@ function aceitarUpsell() {
   setTimeout(() => irParaCheckout(CHECKOUT_UPGRADE), 300);
 }
 
-// ═══════ REINICIAR ═══════
 function reiniciar() {
   try { localStorage.removeItem('am_quiz'); } catch (_) {}
   Object.keys(S).forEach(k => S[k] = Array.isArray(S[k]) ? [] : null);
@@ -1446,24 +1376,19 @@ function reiniciar() {
   abrirIntro();
 }
 
-// ═══════ EVENTOS (só o pixel da Meta, via js/px.js) ═══════
 function track(evento, params) { try { window.AM && AM.track(evento, params); } catch(_) {} }
 
-// ═══════ INIT ═══════
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.tela').forEach(t => { t.style.display = 'none'; });
 
-  // A/B "pular intro" encerrado 30/11 — A_home (intro normal) venceu em vendas. 100% home.
-  // quem já começou volta de onde parou (quiz, checkout, pagamento em aberto ou upsell)
   if (!retomarFunil()) abrirIntro();
 
-  // ─── MODAL DE RETORNO: se pessoa minimizou e voltou sem clicar no CTA ───
   let saiuDaPagina = null;
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       saiuDaPagina = Date.now();
     } else if (saiuDaPagina && (Date.now() - saiuDaPagina) > 15000) {
-      // só mostra se ainda está na primeira tela (intro ou sexo) — não interrompe quiz
+
       const telaAtual = document.querySelector('.tela.ativa');
       const id = telaAtual ? telaAtual.id : '';
       if ((id === 'tela-intro' || id === 'tela-sexo') && !document.getElementById('modal-retorno')) {

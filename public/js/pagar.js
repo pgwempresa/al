@@ -1,8 +1,9 @@
-// Pagamento por PIX (checkout /base, /up e upsell).
-// O PIX gerado fica salvo no aparelho: se a pessoa sair para o app do banco e voltar, cai direto na tela de pagar.
+
+
 (function () {
   var sessao = 0, estado = { poll: null, timer: null };
-  var VALIDADE_MIN = 30;
+  var URGENCIA_MIN = 30;
+  var GUARDA_MS = 24 * 3600e3;
 
   var css = '' +
     '.pg-box{text-align:center}' +
@@ -52,7 +53,6 @@
   var CADEADO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var CHECK = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
-  // ── utilitários ──
   function fmt(n) { var v = Number(n) || 0; return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dig(s) { return String(s || '').replace(/\D+/g, ''); }
@@ -67,7 +67,6 @@
   function mascaraTel(v) { var d = dig(v); if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2); d = d.slice(0, 11); if (d.length > 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7); if (d.length > 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6); if (d.length > 2) return '(' + d.slice(0, 2) + ') ' + d.slice(2); return d; }
   function mascaraCpf(v) { v = dig(v).slice(0, 11); if (v.length > 9) return v.slice(0, 3) + '.' + v.slice(3, 6) + '.' + v.slice(6, 9) + '-' + v.slice(9); if (v.length > 6) return v.slice(0, 3) + '.' + v.slice(3, 6) + '.' + v.slice(6); if (v.length > 3) return v.slice(0, 3) + '.' + v.slice(3); return v; }
 
-  // dados da pessoa ficam no aparelho por 7 dias (upsell e volta ao funil sem digitar de novo)
   function guardado(k, maxMs) {
     try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && v._ts && Date.now() - v._ts < (maxMs || 7 * 864e5)) return v; } catch (_) {}
     return null;
@@ -99,7 +98,6 @@
     return '<div class="pg-campo" id="pgc-' + k + '"><label for="pgx-' + k + '">' + rot + '</label><input id="pgx-' + k + '" type="' + tipo + '" placeholder="' + ph + '" value="' + esc(val || '') + '" ' + (extra || '') + '/><div class="pg-e">' + erro + '</div></div>';
   }
 
-  // Formulário curto (só quando faltam dados — ex.: upsell aberto em outro aparelho)
   function pedirDados(area, o, d, minha) {
     area.innerHTML = '<div class="pg-box" style="text-align:left">' +
       '<div class="pg-cab"><span class="pg-pixlogo">' + PIX_SVG + '</span><div><div class="t1">Pagamento via PIX</div><div class="t2">Confirme seus dados para gerar o PIX</div></div></div>' +
@@ -123,11 +121,21 @@
     });
   }
 
-  // ── gerar ──
+  function assinatura(d) { return [d.plano || '', d.produto || '', d.bump ? 1 : 0, d.bump2 ? 1 : 0].join('|'); }
   function gerar(area, o) {
     parar(); var minha = sessao;
     area.style.setProperty('--pg-cor', o.cor || '#079D21');
     var d = o.dados();
+    var salvo = o.memoria ? guardado(o.memoria, GUARDA_MS) : null;
+    if (salvo && salvo.id && salvo.codigo && salvo.sig === assinatura(d)) {
+      area.innerHTML = '<div class="pg-load"><span class="pg-spin"></span>Carregando seu PIX…</div>';
+      return api('/api/status?id=' + encodeURIComponent(salvo.id)).then(function (st) {
+        if (minha !== sessao) return;
+        if (st.status === 'paid') return pago(area, o, salvo);
+        if (st.status === 'pending') return mostrar(area, o, salvo, minha);
+        apagar(o.memoria); gerar(area, o);
+      }).catch(function () { if (minha === sessao) mostrar(area, o, salvo, minha); });
+    }
     if (!nomeOk(d.nome) || !emailOk(d.email) || !telOk(d.telefone) || !cpfOk(d.cpf)) return pedirDados(area, o, d, minha);
     gerarCom(area, o, d, minha);
   }
@@ -139,9 +147,9 @@
       if (r._http !== 200 || !r.id || !r.codigo) {
         if (r.campo && o.onErroCampo) return o.onErroCampo(r.campo, r.erro);
         if (r.campo) return pedirDados(area, o, d, minha);
-        return falha(area, o, r.erro || 'Não foi possível gerar o PIX agora. Tente de novo.');
+        return falha(area, o, (r.erro || 'Não foi possível gerar o PIX agora. Tente de novo.') + (r.codigo ? ' (código ' + r.codigo + ')' : r._http && r._http !== 502 ? ' (código H' + r._http + ')' : ''));
       }
-      r.nomeProduto = o.nomeProduto;
+      r.nomeProduto = o.nomeProduto; r.sig = assinatura(d);
       if (o.memoria) guardar(o.memoria, Object.assign({}, r));
       try { window.AMpx && window.AMpx.gerado(r); } catch (_) {}
       mostrar(area, o, r, minha);
@@ -155,15 +163,14 @@
     var v = document.getElementById('pg-voltar'); if (v) v.addEventListener('click', function () { parar(); o.onVoltar(); });
   }
 
-  // ── tela do PIX ──
   function mostrar(area, o, r, minha) {
-    var expira = (r.criado || Date.now()) + VALIDADE_MIN * 60e3;
+    var expira = (r.criado || Date.now()) + URGENCIA_MIN * 60e3;
     var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     var ROT = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar código PIX';
     area.innerHTML = '<div class="pg-box">' +
       '<div class="pg-cab"><span class="pg-pixlogo">' + PIX_SVG + '</span><div><div class="t1">PIX gerado! Falta só pagar</div><div class="t2">Aprovação na hora · pague pelo app do seu banco</div></div></div>' +
       '<div class="pg-valor"><span>Total a pagar</span><strong>' + fmt(r.total) + '</strong></div>' +
-      '<div class="pg-tempo">⏱ Pague em até <span id="pg-tempo-v">' + VALIDADE_MIN + ':00</span></div>' +
+      '<div class="pg-tempo" id="pg-tempo">⏱ Pague em até <span id="pg-tempo-v">' + URGENCIA_MIN + ':00</span></div>' +
       (mobile ? '<button type="button" class="pg-qr-tog" id="pg-qr-tog">Mostrar QR Code</button><div id="pg-qr" style="display:none"></div>' : '<div id="pg-qr"></div><div class="pg-lbl">Ou use o PIX Copia e Cola</div>') +
       (mobile ? '<div class="pg-lbl">PIX Copia e Cola</div>' : '') +
       '<div class="pg-copia" id="pg-cod">' + esc(r.codigo) + '</div>' +
@@ -172,10 +179,10 @@
       '<div class="pg-passos"><div class="h">Como pagar</div>' +
         ['Toque em <strong>Copiar código PIX</strong>', 'Abra o app do seu banco e entre na área <strong>PIX</strong>', 'Escolha <strong>PIX Copia e Cola</strong> e cole o código', 'Confirme o valor de <strong>' + fmt(r.total) + '</strong> — a liberação é automática'].map(function (p, i) { return '<div class="pg-passo"><span class="pg-num">' + (i + 1) + '</span><span>' + p + '</span></div>'; }).join('') +
       '</div>' +
-      '<div class="pg-aviso"><span>💡</span><span>No app do banco, o recebedor aparece com o nome da nossa <strong>intermediadora de pagamentos</strong>. É normal — pode pagar tranquilo(a).</span></div>' +
+      '<div class="pg-aviso"><span>💡</span><span>Seu banco pode mostrar um aviso de "possível golpe" — é só uma precaução padrão. Seu pagamento é processado pelo <strong>Mercado Pago</strong>, a maior e mais confiável plataforma de pagamentos do Brasil. Pode aprovar tranquilo(a) 💜</span></div>' +
       '<button type="button" class="pg-btn sec" id="pg-ja">Já paguei</button>' +
       (o.onVoltar ? '<button type="button" class="pg-link" id="pg-voltar">← Voltar</button>' : '') +
-      '<div class="pg-seg">' + CADEADO + ' Pagamento 100% seguro via PIX</div>' +
+      '<div class="pg-seg">' + CADEADO + ' Pagamento 100% seguro · processado pelo Mercado Pago</div>' +
       '</div>';
 
     var box = document.getElementById('pg-qr');
@@ -196,11 +203,10 @@
     });
     var v = document.getElementById('pg-voltar'); if (v) v.addEventListener('click', function () { parar(); o.onVoltar(); });
 
-    // cronômetro
     function tick() {
       var s = Math.max(0, Math.round((expira - Date.now()) / 1000)), el = document.getElementById('pg-tempo-v');
       if (el) el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-      if (s <= 0) { clearInterval(estado.timer); vencido(area, o, r, minha); }
+      if (s <= 0) { clearInterval(estado.timer); var p = document.getElementById('pg-tempo'); if (p) p.style.display = 'none'; }
     }
     tick(); estado.timer = setInterval(tick, 1000);
     poll(area, o, r, minha);
@@ -215,15 +221,15 @@
     }).catch(function () { return 'pending'; });
   }
 
-  // consulta: a cada 5 s nos primeiros 10 min, depois a cada 12 s; aba escondida consulta menos
   function poll(area, o, r, minha) {
     clearInterval(estado.poll);
     var inicio = Date.now(), n = 0;
     estado.poll = setInterval(function () {
       if (minha !== sessao) return clearInterval(estado.poll);
       n++;
-      var lento = Date.now() - inicio > 10 * 60e3;
-      if ((lento && n % 2) || (document.hidden && n % 3)) return;
+      var t = Date.now() - inicio, passo = t < 10 * 60e3 ? 1 : t < 60 * 60e3 ? 2 : 6;
+      if (document.hidden) passo *= 3;
+      if (n % passo) return;
       checar(area, o, r, minha);
     }, 5000);
     if (!estado._vis) {
@@ -237,7 +243,7 @@
     if (minha !== sessao) return;
     parar();
     if (o.memoria) apagar(o.memoria);
-    area.innerHTML = '<div class="pg-box"><div class="pg-erro">Este PIX expirou. Gere um novo para concluir — leva só alguns segundos.</div>' +
+    area.innerHTML = '<div class="pg-box"><div class="pg-erro">Este PIX venceu. Gere um novo para concluir — leva só alguns segundos.</div>' +
       '<button type="button" class="pg-btn" id="pg-novo">Gerar novo PIX</button>' + (o.onVoltar ? '<button type="button" class="pg-link" id="pg-voltar">← Voltar</button>' : '') + '</div>';
     document.getElementById('pg-novo').addEventListener('click', function () { gerar(area, o); });
     var v = document.getElementById('pg-voltar'); if (v) v.addEventListener('click', function () { o.onVoltar(); });
@@ -250,9 +256,8 @@
     if (o.onPago) setTimeout(function () { o.onPago(r); }, 1200);
   }
 
-  // PIX em aberto salvo no aparelho → volta direto para a tela de pagar (até 30 min)
   function retomar(area, o) {
-    var s = o.memoria ? guardado(o.memoria, VALIDADE_MIN * 60e3) : null;
+    var s = o.memoria ? guardado(o.memoria, GUARDA_MS) : null;
     if (!s || !s.id || !s.codigo) return Promise.resolve(false);
     parar(); var minha = sessao;
     area.style.setProperty('--pg-cor', o.cor || '#079D21');
@@ -261,7 +266,7 @@
       if (st.status === 'paid') { pago(area, o, s); return true; }
       if (st.status !== 'pending') { apagar(o.memoria); return false; }
       mostrar(area, o, s, minha); return true;
-    }).catch(function () { return false; });
+    }).catch(function () { if (minha !== sessao) return false; mostrar(area, o, s, minha); return true; });
   }
 
   window.Pagar = {

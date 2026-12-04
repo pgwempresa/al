@@ -1,5 +1,5 @@
-// Eventos do Meta Pixel (o código base do pixel fica no <head> de cada página).
-//   Checkout aberto → InitiateCheckout · PIX gerado → Purchase (1 por pedido; 1 por etapa a cada 24 h)
+
+
 (function () {
   var DIA = 864e5, feitos = {};
   try { feitos = JSON.parse(localStorage.getItem('am_px') || '{}') || {}; } catch (_) {}
@@ -18,7 +18,7 @@
   function gerado(r) {
     if (!r || !r.id || ja('c' + r.id, 3 * DIA)) return;
     var etapa = 'e' + (r.etapa || 'principal');
-    if (ja(etapa, DIA)) return; // gerou de novo (venceu / voltou) na mesma etapa: não conta 2 compras
+    if (ja(etapa, DIA)) return;
     marca('c' + r.id); marca(etapa);
     fb('track', 'Purchase', {
       currency: 'BRL', value: Number(r.total), content_type: 'product',

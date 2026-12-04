@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     const codigo = t.pix?.code || t.pixInformation?.qrCode || '';
     if (!t.transactionId || !codigo) {
       console.error('[pix] resposta sem código', identificador, t.status);
-      return res.status(502).json({ erro: MSG.geral });
+      return res.status(502).json({ erro: MSG.geral, codigo: 'S1' });
     }
     return res.status(200).json({
       id: t.transactionId,
@@ -78,6 +78,7 @@ export default async function handler(req, res) {
       if (/email/i.test(txt)) return res.status(400).json({ campo: 'email', erro: MSG.email });
       if (/name/i.test(txt)) return res.status(400).json({ campo: 'nome', erro: MSG.nome });
     }
-    return res.status(502).json({ erro: MSG.geral });
+    const codigo = e.code === 'SEM_CONFIG' ? 'C1' : e.code === 'REDE' ? 'R1' : 'G' + (e.http || '');
+    return res.status(502).json({ erro: MSG.geral, codigo });
   }
 }

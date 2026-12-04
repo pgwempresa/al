@@ -1,4 +1,4 @@
-// UTMs persistidas entre as páginas do funil + ponte para os eventos do pixel. Nada vai para outros serviços.
+
 (function () {
   var CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'src', 'sck', 'gclid'];
   function utms() {

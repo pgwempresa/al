@@ -35,3 +35,14 @@ export function semCache(res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
 }
+
+const janelas = new Map();
+export function excedeu(chave, max, ms) {
+  const agora = Date.now(), t = janelas.get(chave);
+  if (janelas.size > 20000) janelas.clear();
+  if (t && t.ate > agora) return ++t.n > max;
+  janelas.set(chave, { n: 1, ate: agora + ms });
+  return false;
+}
+
+export const ipDe = req => String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim();

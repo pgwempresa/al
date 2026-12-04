@@ -125,7 +125,6 @@ button{font-family:inherit}
   <span class="p on" id="ps3"><span class="n">3</span>Acesso</span>
 </div>
 
-<!-- ═════════ OFERTA (UPSELL) ═════════ -->
 <section id="step-oferta">
   <div class="card">
     <div class="hero">
@@ -169,7 +168,6 @@ button{font-family:inherit}
   </div>
 </section>
 
-<!-- ═════════ PAGAMENTO (upsell / downsell) ═════════ -->
 <section id="step-pix" class="hidden">
   <div class="mini"><span id="pg-nome">Destaque Premium</span><b id="pg-total">R$ 27,00</b></div>
   <div class="card"><div class="pad">
@@ -178,7 +176,6 @@ button{font-family:inherit}
   <button class="nao" onclick="desistirPagamento()">Voltar sem adicionar</button>
 </section>
 
-<!-- ═════════ DOWNSELL ═════════ -->
 <section id="step-downsell" class="hidden">
   <div class="card">
     <div class="hero lila">
@@ -202,7 +199,6 @@ button{font-family:inherit}
   </div>
 </section>
 
-<!-- ═════════ OBRIGADO ═════════ -->
 <section id="step-obrigado" class="hidden">
   <div class="card">
     <div class="fim">
@@ -242,10 +238,9 @@ const userNome    = (params.get('user') || Pagar.contato().nome || '').split(' '
 const primeiro    = matchNome.split(' ')[0];
 const paidValor   = parseFloat(params.get('paid') || '0');
 const NOMES = { destaque: 'Destaque Premium', destaque_downsell: 'Destaque Básico' };
-let compras = []; // o que foi comprado nesta página (upsell/downsell) — vai no recibo
+let compras = [];
 try { compras = JSON.parse(sessionStorage.getItem('am_up_compras') || '[]'); } catch(_){}
 
-// volta ao funil: quem sair daqui e voltar pelo link cai de novo aqui (ou no obrigado, se já terminou)
 function marcarVolta(fim){
   const u = new URLSearchParams(location.search); if (fim) u.set('fim', '1');
   try { localStorage.setItem('am_volta', JSON.stringify({ url: '/upsell?' + u.toString(), _ts: Date.now() })); } catch(_){}
@@ -334,12 +329,11 @@ function finalizar(){
   show('step-obrigado');
 }
 
-// ── entrada: terminou antes → obrigado · tinha PIX de upsell/downsell em aberto → volta nele · senão oferta
 if (params.get('fim') === '1') finalizar();
 else {
   let aberto = null;
   try { ['destaque', 'destaque_downsell'].forEach(p => { const v = JSON.parse(localStorage.getItem('am_pg_' + p) || 'null'); if (v && v.id && (!aberto || v._ts > aberto._ts)) aberto = Object.assign({ p }, v); }); } catch(_){}
-  if (aberto && Date.now() - aberto._ts < 30 * 60e3) abrirPagamento(aberto.p, true);
+  if (aberto && Date.now() - aberto._ts < 24 * 3600e3) abrirPagamento(aberto.p, true);
 }
 </script>
 </body>
