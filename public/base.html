@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Pagamento seguro — Amor Maduro</title>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#111827"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="preload" as="image" href="img/logoamormaduro.webp"/>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2322276088561842');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2322276088561842&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/js/px.js"></script>
+<script src="/js/am.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--verde:#079D21;--verde-esc:#067A1A;--rosa:#B5395A;--tx:#111827;--tx2:#4B5563;--tx3:#6B7280;--borda:#E3E6EC;--fundo:#F4F5F8}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Poppins',system-ui,-apple-system,sans-serif;background:var(--fundo);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+
+.topo{background:#111827;color:#fff;font-size:12.5px;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:0;z-index:50}
+.topo .tm{font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:2px 8px;border-radius:6px}
+.cab{background:#fff;border-bottom:1px solid #ECEEF2}
+.cab-in{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.cab img{height:38px;width:auto;display:block}
+.cab .seg{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--verde)}
+
+.page{max-width:560px;margin:0 auto;padding:14px 12px 40px}
+.passos{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 14px;font-size:11.5px;font-weight:600;color:#9CA3AF}
+.passos .p{display:flex;align-items:center;gap:6px}
+.passos .n{width:20px;height:20px;border-radius:50%;border:1.5px solid #CBD0D8;display:flex;align-items:center;justify-content:center;font-size:10.5px}
+.passos .p.on{color:var(--tx)} .passos .p.on .n{background:var(--tx);border-color:var(--tx);color:#fff}
+.passos .p.ok{color:var(--verde)} .passos .p.ok .n{background:var(--verde);border-color:var(--verde);color:#fff}
+.passos .l{width:22px;height:1.5px;background:#D5D9E0}
+
+.card{background:#fff;border:1px solid #E9EBEF;border-radius:16px;padding:18px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.card h2{font-size:15.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2 .nb{width:22px;height:22px;border-radius:50%;background:var(--tx);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
+
+/* pedido */
+.match{display:flex;align-items:center;gap:12px;background:#FFF5F7;border:1px solid #F8D7E0;border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.match img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #fff;box-shadow:0 0 0 1.5px #F2A7BB}
+.match .t1{font-size:13.5px;font-weight:700;color:var(--tx);line-height:1.3}
+.match .t2{font-size:12px;color:var(--tx3)}
+.match .on{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#059669;white-space:nowrap}
+.match .on i{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.linha{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:7px 0;font-size:14px;color:#374151}
+.linha .v{text-align:right;white-space:nowrap;font-weight:600;color:var(--tx)}
+.linha .de{display:block;font-size:12px;color:#9CA3AF;text-decoration:line-through;font-weight:500}
+.desc{display:inline-block;background:#DCFCE7;color:#166534;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ECEEF2;margin-top:6px;padding-top:12px}
+.total .l{font-size:15px;font-weight:700}
+.total .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* bumps */
+.bumps-tit{font-size:12px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin:2px 0 10px}
+.bump{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--borda);border-radius:14px;padding:13px 14px;margin-bottom:10px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.bump.on{border-color:var(--verde);background:#F3FBF4}
+.bump .cx{flex-shrink:0;width:22px;height:22px;border-radius:6px;border:2px solid #C3C8D2;display:flex;align-items:center;justify-content:center;margin-top:1px;background:#fff;transition:all .15s}
+.bump.on .cx{background:var(--verde);border-color:var(--verde)}
+.bump .cx svg{display:none} .bump.on .cx svg{display:block}
+.bump .bt{flex:1;min-width:0}
+.bump .t{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;color:var(--tx);line-height:1.3}
+.bump .t .p{color:var(--verde);white-space:nowrap}
+.bump .d{font-size:12.5px;color:var(--tx2);line-height:1.5;margin-top:4px}
+.bump .f{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;color:#B45309;background:#FEF3C7;border-radius:999px;padding:2px 8px}
+
+/* campos */
+.campo{margin-bottom:12px}
+.campo label{display:block;font-size:12.5px;font-weight:600;color:#374151;margin-bottom:5px}
+.campo input{width:100%;padding:14px;font-size:16px;border:1.5px solid var(--borda);border-radius:12px;background:#fff;color:var(--tx);transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.campo input:focus{outline:0;border-color:var(--verde);box-shadow:0 0 0 3px rgba(7,157,33,.14)}
+.campo input::placeholder{color:#9CA3AF}
+.campo .ajuda{font-size:11.5px;color:var(--tx3);margin-top:5px;line-height:1.45}
+.campo .err{display:none;color:#DC2626;font-size:12px;margin-top:5px}
+.campo.inv input{border-color:#DC2626;background:#FEF2F2;animation:shake .35s}
+.campo.inv .err{display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+
+.btn-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;font-size:16px;font-weight:700;color:#fff;background:var(--verde);border:0;border-radius:14px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(7,157,33,.7);transition:background .15s,transform .05s;-webkit-tap-highlight-color:transparent}
+.btn-cta:hover{background:var(--verde-esc)} .btn-cta:active{transform:scale(.99)}
+.btn-cta:disabled{background:#9CA3AF;box-shadow:none}
+.sob-cta{text-align:center;font-size:12px;color:var(--tx3);margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* selos */
+.selos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.selo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 6px;border:1px solid #ECEEF2;border-radius:12px;background:#FAFBFC}
+.selo svg{color:var(--verde)}
+.selo b{font-size:11.5px;color:var(--tx);line-height:1.25}
+.selo span{font-size:10.5px;color:var(--tx3);line-height:1.3}
+.meios{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed #E3E6EC}
+.meios .rot{width:100%;text-align:center;font-size:11px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.meios img{height:22px;width:auto;display:block}
+.meios .breb{background:#2B0A57;border-radius:6px;padding:2px 6px;height:26px}
+.meios .breb img{height:22px}
+.meios .tx{font-size:12px;font-weight:800;padding:4px 8px;border-radius:6px}
+
+/* depoimentos + faq */
+.sec-tit{text-align:center;font-size:16px;font-weight:700;margin:22px 0 12px}
+.nota{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--tx2);margin:-4px 0 12px}
+.nota .est{color:#F59E0B;letter-spacing:1px}
+.depo{background:#fff;border:1px solid #E9EBEF;border-radius:14px;padding:14px;margin-bottom:10px}
+.depo-cab{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.depo-cab img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#F3F4F6}
+.depo-cab b{font-size:13.5px;display:block}
+.depo-cab .est{color:#F59E0B;font-size:12px;letter-spacing:1px}
+.depo-cab .ver{margin-left:auto;font-size:10.5px;font-weight:600;color:#059669;background:#ECFDF5;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.depo p{font-size:13.5px;color:#374151;line-height:1.55}
+.faq{background:#fff;border:1px solid #E9EBEF;border-radius:14px;overflow:hidden}
+.faq details{border-bottom:1px solid #F0F1F4}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:18px;color:var(--tx3);line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq .r{padding:0 16px 14px;font-size:13.5px;color:var(--tx2);line-height:1.6}
+.rodape{text-align:center;font-size:11.5px;color:#9CA3AF;margin-top:22px;line-height:1.6}
+
+/* passo de pagamento */
+.mini{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--tx2);background:#fff;border:1px solid #E9EBEF;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.mini b{font-size:15px;color:var(--tx)}
+.load{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--tx2);font-size:13.5px;padding:16px 0}
+.spin{width:18px;height:18px;border:2.5px solid #D1D5DB;border-top-color:var(--verde);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.erro-box{background:#FEF2F2;border:1.5px solid #FCA5A5;color:#991B1B;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.hidden{display:none!important}
+@media (max-width:360px){.selos{grid-template-columns:1fr}.selo{flex-direction:row;text-align:left}.passos .l{width:12px}}
+/* pix + selos BR */
+.pix-box{display:flex;align-items:center;gap:12px;border:1.5px solid var(--verde);background:#F3FBF4;border-radius:14px;padding:13px 14px;margin-bottom:14px}
+.pix-box .lg{flex-shrink:0;width:52px;height:40px;border-radius:10px;background:#E6F7F5;display:flex;align-items:center;justify-content:center}
+.pix-box b{display:block;font-size:14.5px;color:var(--tx)}
+.pix-box span{font-size:12px;color:var(--tx3);line-height:1.4}
+.pix-box .rd{margin-left:auto;flex-shrink:0;width:20px;height:20px;border-radius:50%;border:2px solid var(--verde);display:flex;align-items:center;justify-content:center}
+.pix-box .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--verde)}
+.meios .pix{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#0F766E}
+</style>
+</head>
+<body>
+
+<div class="topo">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+  <span>Seu desconto está reservado por</span><span class="tm" id="headerTimer">10:00</span>
+</div>
+<header class="cab"><div class="cab-in">
+  <img src="img/logoamormaduro.webp" alt="Amor Maduro" width="76" height="38"/>
+  <span class="seg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento 100% seguro</span>
+</div></header>
+
+<div class="page">
+
+<div class="passos" id="passos">
+  <span class="p on" id="ps1"><span class="n">1</span>Dados</span><span class="l"></span>
+  <span class="p" id="ps2"><span class="n">2</span>Pagamento</span><span class="l"></span>
+  <span class="p" id="ps3"><span class="n">3</span>Acesso</span>
+</div>
+
+<!-- ═════════ PASSO 1: PEDIDO + DADOS ═════════ -->
+<section id="step-form">
+
+  <div class="card">
+    <h2>Seu pedido</h2>
+    <div class="match hidden" id="match">
+      <img id="match-foto" src="" alt="" width="46" height="46"/>
+      <div><div class="t1">Sua conversa com <span id="match-nome"></span></div><div class="t2" id="match-info"></div></div>
+      <span class="on"><i></i>Online</span>
+    </div>
+    <div class="linha"><span id="produtoNome">Amor Maduro — Acesso</span><span class="v"><span class="de" id="produtoDe">R$ 29,90</span><span id="produtoPreco">R$ 9,90</span></span></div>
+    <div class="linha hidden" id="bump-row"><span>Mensagem Perfeita Personalizada</span><span class="v" id="bump-row-preco">R$ 12,90</span></div>
+    <div class="linha hidden" id="bump2-row"><span>Protocolo 7 Primeiros Dias</span><span class="v" id="bump2-row-preco">R$ 11,90</span></div>
+    <div class="total"><span class="l">Total <span class="desc" id="descPct">-67%</span></span><span class="v" id="totalValor">R$ 9,90</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="nb">1</span>Seus dados</h2>
+    <div class="campo" id="c-nome">
+      <label for="f-nome">Nome completo</label>
+      <input id="f-nome" type="text" autocomplete="name" placeholder="Ex.: Maria da Silva" maxlength="80"/>
+      <div class="err">Digite seu nome completo.</div>
+    </div>
+    <div class="campo" id="c-email">
+      <label for="f-email">E-mail</label>
+      <input id="f-email" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com" maxlength="120"/>
+      <div class="err">Digite um e-mail válido.</div>
+    </div>
+    <div class="campo" id="c-tel">
+      <label for="f-tel">WhatsApp com DDD</label>
+      <input id="f-tel" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 98765-4321" maxlength="16"/>
+      <div class="ajuda">É aqui que você recebe seu acesso.</div>
+      <div class="err">Digite seu WhatsApp com DDD.</div>
+    </div>
+    <div class="campo" id="c-cpf">
+      <label for="f-cpf">CPF</label>
+      <input id="f-cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"/>
+      <div class="ajuda">Necessário para gerar o PIX no seu nome.</div>
+      <div class="err">Digite um CPF válido.</div>
+    </div>
+  </div>
+
+  <div class="card" id="card-bumps">
+    <div class="bumps-tit">Adicione ao seu pedido · só nesta compra</div>
+    <div class="bump" id="bump-card" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleBumpBtn(1)">
+      <span class="cx"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      <div class="bt">
+        <div class="t"><span>💌 Mensagem Perfeita Personalizada</span><span class="p" id="bump-preco-lbl">+R$ 12,90</span></div>
+        <div class="d">Nossa equipe lê o perfil do seu match e escreve por você a primeira mensagem ideal. Chega no seu WhatsApp junto com o seu acesso.</div>
+      </div>
+    </div>
+    <div class="bump" id="bump2-card" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleBumpBtn(2)">
+      <span class="cx"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      <div class="bt">
+        <div class="t"><span>📅 Protocolo 7 Primeiros Dias</span><span class="p" id="bump2-preco-lbl">+R$ 11,90</span></div>
+        <div class="d">Roteiro dia a dia com o que escrever na primeira semana, para a conversa não esfriar.</div>
+      </div>
+    </div>
+    <input type="checkbox" id="bump-chk" class="hidden"/><input type="checkbox" id="bump2-chk" class="hidden"/>
+  </div>
+
+  <div class="card">
+    <h2><span class="nb">2</span>Forma de pagamento</h2>
+    <div class="pix-box">
+      <span class="lg"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M12 1.6 16.6 6.2 14.5 8.3 12 5.8 9.5 8.3 7.4 6.2zM1.6 12 6.2 7.4 8.3 9.5 5.8 12 8.3 14.5 6.2 16.6zM22.4 12 17.8 16.6 15.7 14.5 18.2 12 15.7 9.5 17.8 7.4zM12 22.4 7.4 17.8 9.5 15.7 12 18.2 14.5 15.7 16.6 17.8zM12 9.2 14.8 12 12 14.8 9.2 12z"/></svg></span>
+      <div><b>PIX</b><span>Aprovação na hora · pague pelo app de qualquer banco</span></div>
+      <span class="rd"></span>
+    </div>
+
+    <button class="btn-cta" id="btnPagar" onclick="finalizarCompra()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span id="ctaTxt">Gerar PIX de R$ 9,90</span>
+    </button>
+    <div class="sob-cta">Pagamento único · sem assinatura · acesso imediato</div>
+
+    <div class="selos">
+      <div class="selo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><b>Site seguro</b><span>Conexão criptografada SSL</span></div>
+      <div class="selo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Dados protegidos</b><span>Conforme a LGPD</span></div>
+      <div class="selo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.5 7 22l5-3 5 3-1.2-8.5"/></svg><b>Satisfação</b><span>garantida</span></div>
+    </div>
+    <div class="meios">
+      <div class="rot">Pagamento instantâneo</div>
+      <span class="pix"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M12 1.6 16.6 6.2 14.5 8.3 12 5.8 9.5 8.3 7.4 6.2zM1.6 12 6.2 7.4 8.3 9.5 5.8 12 8.3 14.5 6.2 16.6zM22.4 12 17.8 16.6 15.7 14.5 18.2 12 15.7 9.5 17.8 7.4zM12 22.4 7.4 17.8 9.5 15.7 12 18.2 14.5 15.7 16.6 17.8zM12 9.2 14.8 12 12 14.8 9.2 12z"/></svg> PIX</span>
+    </div>
+  </div>
+
+  <div class="sec-tit">O que nossos usuários dizem</div>
+  <div class="depo"><div class="depo-cab"><img src="img/foto-mulher-(1).webp" alt="" loading="lazy" width="38" height="38"/><div><b>Rosângela M.</b><span class="est">★★★★★</span></div><span class="ver">✓ Compra verificada</span></div>
+    <p>“Confesso que tinha medo de cair em golpe, quase desisti antes de começar. Mas os perfis são verificados de verdade e me senti segura o tempo todo. Hoje converso todos os dias com uma pessoa incrível.”</p></div>
+  <div class="depo"><div class="depo-cab"><img src="img/homem-(1).webp" alt="" loading="lazy" width="38" height="38"/><div><b>Antônio P.</b><span class="est">★★★★★</span></div><span class="ver">✓ Compra verificada</span></div>
+    <p>“Não entendo muito de tecnologia, mas foi muito fácil de usar. Em poucos minutos já tinha com quem conversar. Recomendo para quem está em dúvida, como eu estava.”</p></div>
+  <div class="depo"><div class="depo-cab"><img src="img/foto-mulher-(2).webp" alt="" loading="lazy" width="38" height="38"/><div><b>Marta S.</b><span class="est">★★★★★</span></div><span class="ver">✓ Compra verificada</span></div>
+    <p>“Fiquei viúva há 6 anos e achava que não teria mais chance de conhecer ninguém. Me enganei — hoje tenho companhia para sair, conversar e dar risada. Foi a melhor decisão que tomei.”</p></div>
+  <div class="depo"><div class="depo-cab"><img src="img/homem-(2).webp" alt="" loading="lazy" width="38" height="38"/><div><b>Geraldo F.</b><span class="est">★★★★★</span></div><span class="ver">✓ Compra verificada</span></div>
+    <p>“Me inscrevi sem muita expectativa e me surpreendi. As pessoas são reais, moram perto e ninguém fica fazendo você perder tempo. Vale cada centavo.”</p></div>
+
+  <div class="sec-tit">Perguntas frequentes</div>
+  <div class="faq">
+    <details><summary>Como recebo meu acesso?</summary><div class="r">Assim que o pagamento é confirmado, seu acesso chega no seu WhatsApp. No PIX a confirmação leva poucos segundos.</div></details>
+    <details><summary>É seguro pagar aqui?</summary><div class="r">Sim. A página usa conexão criptografada e o pagamento é feito no app do seu próprio banco, via PIX — você nunca digita senha aqui. Não guardamos dados bancários.</div></details>
+    <details><summary>Posso pagar de qualquer banco?</summary><div class="r">Sim. O PIX funciona no app de todos os bancos e carteiras digitais do Brasil (Nubank, Caixa, Banco do Brasil, Itaú, Bradesco, Santander, Inter, PicPay, Mercado Pago e outros).</div></details>
+    <details><summary>Por que pedem meu CPF?</summary><div class="r">Para gerar a cobrança PIX no seu nome, a instituição de pagamento pede a identificação de quem paga. Seus dados ficam protegidos e não são compartilhados.</div></details>
+    <details><summary>É uma assinatura?</summary><div class="r">Não. É um pagamento único. Não existe cobrança automática.</div></details>
+  </div>
+  <div class="rodape">© Amor Maduro · Pagamentos processados em reais (BRL)</div>
+</section>
+
+<!-- ═════════ PASSO 2: PAGAMENTO (js/pagar.js) ═════════ -->
+<section id="step-pagar" class="hidden">
+  <div class="mini"><span id="mini-nome">Amor Maduro — Acesso</span><b id="mini-total">R$ 9,90</b></div>
+  <div class="card"><div id="pg-area"></div></div>
+</section>
+
+</div>
+
+<script src="/js/qrcode.js"></script>
+<script src="/js/pagar.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const PLAN = (location.pathname.indexOf('/up') === 0 ? 'upgrade' : 'basico');
+const PRECO_PADRAO = { basico: 9.90, upgrade: 14.90, bump: 12.90, bump2: 11.90 }; // só se /api/config falhar — o valor cobrado vem SEMPRE do servidor
+const MEMORIA = 'am_pg_' + PLAN;
+const P = new URLSearchParams(location.search);
+let CFG=null, topTimer=null;
+
+// volta ao funil: se a pessoa sair e voltar pelo link, cai de novo aqui
+try { localStorage.setItem('am_volta', JSON.stringify({ url: location.pathname + location.search, _ts: Date.now() })); } catch(_){}
+
+const fmt = Pagar.fmt;
+$('f-tel').addEventListener('input', e=>e.target.value=Pagar.mascaraTel(e.target.value));
+$('f-cpf').addEventListener('input', e=>e.target.value=Pagar.mascaraCpf(e.target.value));
+['f-nome','f-email','f-tel','f-cpf'].forEach(id => $(id).addEventListener('input', () => $(id).closest('.campo').classList.remove('inv')));
+
+// match vindo do quiz
+(function(){
+  const nome = P.get('match');
+  if (!nome) return;
+  $('match-nome').textContent = nome.split(' ')[0];
+  $('match-info').textContent = [P.get('matchIdade') ? P.get('matchIdade') + ' anos' : '', P.get('matchCidade') || ''].filter(Boolean).join(' · ');
+  const f = P.get('matchFoto'); if (f && /^(img\/|\/img\/)[\w().\/-]+$/.test(f)) $('match-foto').src = f; else $('match-foto').style.display = 'none';
+  $('match').classList.remove('hidden');
+})();
+// dados já digitados (outra visita)
+(function(){
+  const c = Pagar.contato();
+  $('f-nome').value = c.nome || '';
+  if (c.email) $('f-email').value = c.email;
+  if (c.telefone) $('f-tel').value = Pagar.mascaraTel(c.telefone);
+  if (c.cpf) $('f-cpf').value = Pagar.mascaraCpf(c.cpf);
+})();
+
+function precoBump(n){ return CFG ? CFG.bumps[n===2?'bump2':'bump'] : PRECO_PADRAO[n===2?'bump2':'bump']; }
+function precoBase(){ return CFG ? CFG.produto.preco : PRECO_PADRAO[PLAN]; }
+function totalAtual(){ return Math.round((precoBase() + ($('bump-chk').checked ? precoBump(1) : 0) + ($('bump2-chk').checked ? precoBump(2) : 0)) * 100) / 100; }
+
+let viu = false;
+Pagar.carregar(PLAN).then(c=>{
+  CFG=c;
+  $('produtoNome').textContent=c.produto.nome; $('mini-nome').textContent=c.produto.nome;
+  $('produtoDe').textContent=fmt(c.produto.precoOriginal);
+  $('produtoPreco').textContent=fmt(c.produto.preco);
+  $('descPct').textContent='-' + Math.round(100 - c.produto.preco * 100 / c.produto.precoOriginal) + '%';
+  $('bump-preco-lbl').textContent='+'+fmt(c.bumps.bump);
+  $('bump2-preco-lbl').textContent='+'+fmt(c.bumps.bump2);
+  $('bump-row-preco').textContent=fmt(c.bumps.bump);
+  $('bump2-row-preco').textContent=fmt(c.bumps.bump2);
+  toggleBump();
+}).catch(()=>{}).then(()=>{
+  if (!viu) { viu = true; AM.track('Checkout_View', { plano: PLAN, valor: totalAtual() }); }
+  // tinha um PIX em aberto (voltou do app do banco / fechou a aba)? volta direto pra ele
+  Pagar.retomar($('pg-area'), opcoesPagamento()).then(ok => { if (ok) show('step-pagar'); });
+});
+
+(function(){
+  let s=10*60;
+  topTimer=setInterval(()=>{
+    s--; if(s<=0){clearInterval(topTimer); $('headerTimer').textContent='00:00'; return;}
+    $('headerTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },1000);
+})();
+
+function toggleBumpBtn(n){
+  const suf = (n===2?'2':'');
+  const chk = $('bump' + suf + '-chk');
+  chk.checked = !chk.checked;
+  $('bump' + suf + '-card').classList.toggle('on', chk.checked);
+  $('bump' + suf + '-card').setAttribute('aria-checked', String(chk.checked));
+  toggleBump();
+}
+document.querySelectorAll('.bump').forEach(b => b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); b.click(); } }));
+
+function toggleBump(){
+  $('bump-row').classList.toggle('hidden', !$('bump-chk').checked);
+  $('bump2-row').classList.toggle('hidden', !$('bump2-chk').checked);
+  const t = fmt(totalAtual());
+  $('totalValor').textContent = t; $('ctaTxt').textContent = 'Gerar PIX de ' + t; $('mini-total').textContent = t;
+}
+
+function validarForm(){
+  let primeiro=null;
+  function marca(id, ok){ $(id).classList.toggle('inv', !ok); if(!ok && !primeiro) primeiro=$(id); }
+  marca('c-nome', !!Pagar.nomeOk($('f-nome').value) && $('f-nome').value.trim().indexOf(' ') > 0);
+  marca('c-email', !!Pagar.emailOk($('f-email').value));
+  marca('c-tel', !!Pagar.telOk($('f-tel').value));
+  marca('c-cpf', !!Pagar.cpfOk($('f-cpf').value));
+  if(primeiro){ primeiro.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>{ const i=primeiro.querySelector('input'); if(i) i.focus(); }, 350); }
+  return !primeiro;
+}
+
+function dadosForm(){
+  return { nome: $('f-nome').value.trim().replace(/\s+/g,' '), email: Pagar.emailOk($('f-email').value), telefone: Pagar.telOk($('f-tel').value), cpf: Pagar.cpfOk($('f-cpf').value) };
+}
+
+function opcoesPagamento(){
+  return {
+    total: totalAtual(), cor: '#079D21', memoria: MEMORIA, nomeProduto: CFG ? CFG.produto.nome : 'Amor Maduro',
+    dados: () => Object.assign(dadosForm(), { plano: PLAN, bump: $('bump-chk').checked, bump2: $('bump2-chk').checked }),
+    onPago: r => pagamentoAprovado(r.total),
+    onVoltar: voltarForm,
+    onErroCampo: (campo, msg) => {
+      voltarForm();
+      const mapa = { nome: 'c-nome', email: 'c-email', telefone: 'c-tel', cpf: 'c-cpf' };
+      const el = $(mapa[campo]); if (!el) return;
+      el.classList.add('inv'); el.querySelector('.err').textContent = msg || el.querySelector('.err').textContent;
+      setTimeout(() => { el.scrollIntoView({behavior:'smooth',block:'center'}); el.querySelector('input').focus(); }, 300);
+    },
+  };
+}
+
+function finalizarCompra(){
+  if(!validarForm()) return;
+  Pagar.salvarContato(dadosForm());
+  show('step-pagar');
+  Pagar.gerar($('pg-area'), opcoesPagamento());
+}
+
+function pagamentoAprovado(totalPago){
+  clearInterval(topTimer);
+  const params = new URLSearchParams(location.search);
+  params.set('paid', String(Number(totalPago) || totalAtual()));
+  if ($('bump-chk').checked) params.set('bump', '1');
+  if ($('bump2-chk').checked) params.set('bump2', '1');
+  const url = '/upsell?' + params.toString();
+  try { localStorage.setItem('am_volta', JSON.stringify({ url, _ts: Date.now() })); } catch(_){}
+  location.href = url;
+}
+
+function voltarForm(){
+  Pagar.parar();
+  show('step-form');
+}
+
+function show(id){
+  ['step-form','step-pagar'].forEach(s=>$(s).classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  const pg = id === 'step-pagar';
+  $('ps1').className = 'p ' + (pg ? 'ok' : 'on'); $('ps2').className = 'p' + (pg ? ' on' : '');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
