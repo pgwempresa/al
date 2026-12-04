@@ -39,11 +39,6 @@ export function criarPix(dados, opts) {
   return chamar('POST', '/gateway/pix/receive', dados, opts);
 }
 
-/** Confere se as chaves são aceitas (não cria nada). */
-export function credenciais(opts) {
-  return chamar('GET', '/gateway/producer/credentials', null, opts);
-}
-
 /** Consulta a transação pelo id do gateway. */
 export function consultar(id, opts) {
   return chamar('GET', '/gateway/transactions?id=' + encodeURIComponent(id), null, opts);
