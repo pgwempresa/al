@@ -142,6 +142,8 @@
   function gerarCom(area, o, d, minha) {
     area.innerHTML = '<div class="pg-load"><span class="pg-spin"></span>Gerando seu PIX…</div>';
     var corpo = { nome: d.nome, email: d.email, telefone: dig(d.telefone), cpf: dig(d.cpf), plano: d.plano, bump: !!d.bump, bump2: !!d.bump2, produto: d.produto };
+    var chave = d.produto || 'principal', px = window.AMpx;
+    try { if (px) { corpo.px = px.pode(chave); var x = px.ids(); corpo.fbp = x.fbp; corpo.fbc = x.fbc; } } catch (_) {}
     api('/api/pix', corpo).then(function (r) {
       if (minha !== sessao) return;
       if (r._http !== 200 || !r.id || !r.codigo) {
@@ -149,7 +151,7 @@
         if (r.campo) return pedirDados(area, o, d, minha);
         return falha(area, o, (r.erro || 'Não foi possível gerar o PIX agora. Tente de novo.') + (r.codigo ? ' (código ' + r.codigo + ')' : r._http && r._http !== 502 ? ' (código H' + r._http + ')' : ''));
       }
-      r.nomeProduto = o.nomeProduto; r.sig = assinatura(d);
+      r.nomeProduto = o.nomeProduto; r.sig = assinatura(d); r.chave = chave;
       if (o.memoria) guardar(o.memoria, Object.assign({}, r));
       try { window.AMpx && window.AMpx.gerado(r); } catch (_) {}
       mostrar(area, o, r, minha);

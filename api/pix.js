@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { calcularPedido } from './_lib/precos.js';
 import { criarPix, mapearStatus } from './_lib/gateway.js';
 import { nomeOk, emailOk, telefoneOk, cpfOk, semCache } from './_lib/util.js';
+import { enviarMeta } from './_lib/meta.js';
 
 const MSG = {
   geral: 'Não foi possível gerar o PIX agora. Tente de novo em alguns segundos.',
@@ -59,6 +60,19 @@ export default async function handler(req, res) {
     if (!t.transactionId || !codigo) {
       console.error('[pix] resposta sem código', identificador, t.status);
       return res.status(502).json({ erro: MSG.geral, codigo: 'S1' });
+    }
+    if (b.px !== false) {
+      await enviarMeta(req, {
+        evento: 'Purchase',
+        eventId: 'compra-' + t.transactionId,
+        cliente: { nome, email, telefone, cpf },
+        ids: { fbp: b.fbp, fbc: b.fbc },
+        custom: {
+          value: ped.total, content_type: 'product', content_ids: [ped.etapa], order_id: t.transactionId,
+          content_name: ped.itens[0].nome, num_items: ped.itens.length,
+          contents: ped.itens.map(i => ({ id: i.id, quantity: 1, item_price: i.preco })),
+        },
+      });
     }
     return res.status(200).json({
       id: t.transactionId,
