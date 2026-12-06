@@ -153,7 +153,7 @@
       }
       r.nomeProduto = o.nomeProduto; r.sig = assinatura(d); r.chave = chave;
       if (o.memoria) guardar(o.memoria, Object.assign({}, r));
-      try { window.AMpx && window.AMpx.gerado(r); } catch (_) {}
+      try { window.AMpx && window.AMpx.gerado(r, d); } catch (_) {}
       mostrar(area, o, r, minha);
     }).catch(function () { if (minha === sessao) falha(area, o, 'Erro de conexão. Verifique sua internet e tente de novo.'); });
   }
