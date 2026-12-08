@@ -66,5 +66,13 @@
     identificar(d).then(function () { tt('Purchase', tp, { event_id: 'compra-' + r.id }); });
   }
 
-  window.AMpx = { ev: ev, gerado: gerado, pode: pode, ids: ids };
+  function pago(r) {
+    if (!r || !r.id || ja('p' + r.id, 7 * DIA)) return;
+    marca('p' + r.id);
+    var v = Number(r.total), id = 'pago-' + r.id;
+    fb('trackCustom', 'PedidoPago', { currency: 'BRL', value: v, content_type: 'product', content_ids: [r.etapa || 'principal'], order_id: r.id }, { eventID: id });
+    tt('PedidoPago', { currency: 'BRL', value: v, content_type: 'product', contents: [{ content_id: r.etapa || 'principal', content_name: r.nomeProduto || 'Amor Maduro', quantity: 1, price: v }] }, { event_id: id });
+  }
+
+  window.AMpx = { ev: ev, gerado: gerado, pago: pago, pode: pode, ids: ids };
 })();

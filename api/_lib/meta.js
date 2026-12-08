@@ -20,7 +20,7 @@ function cabecalho(req, nome) {
   try { return decodeURIComponent(String(v)); } catch { return String(v); }
 }
 
-export function montarEvento(req, { evento, eventId, cliente = {}, custom = {}, ids = {} }) {
+export function dadosUsuario(req, cliente = {}, ids = {}) {
   const nome = String(cliente.nome || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
   const cidade = cabecalho(req, 'x-vercel-ip-city').toLowerCase().replace(/[^\p{L}]/gu, '');
   const uf = cabecalho(req, 'x-vercel-ip-country-region').toLowerCase().replace(/[^a-z]/g, '');
@@ -40,13 +40,22 @@ export function montarEvento(req, { evento, eventId, cliente = {}, custom = {}, 
     country: lista(hash(pais.length === 2 ? pais : 'br')),
   };
   Object.keys(user_data).forEach(k => user_data[k] === undefined && delete user_data[k]);
-  const origem = String(req.headers.referer || '');
+  return user_data;
+}
+
+export function origemDe(req) {
+  const o = String(req.headers.referer || '');
+  return /^https?:\/\//.test(o) ? o.slice(0, 500) : undefined;
+}
+
+export function montarEvento(req, { evento, eventId, cliente = {}, custom = {}, ids = {}, user, url }) {
+  const user_data = user && typeof user === 'object' ? user : dadosUsuario(req, cliente, ids);
   return {
     event_name: evento,
     event_time: Math.floor(Date.now() / 1000),
     event_id: eventId,
     action_source: 'website',
-    event_source_url: /^https?:\/\//.test(origem) ? origem.slice(0, 500) : undefined,
+    event_source_url: url || origemDe(req),
     user_data,
     custom_data: { currency: 'BRL', ...custom },
   };

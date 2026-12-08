@@ -254,6 +254,7 @@
   function pago(area, o, r) {
     parar();
     if (o.memoria) apagar(o.memoria);
+    try { window.AMpx && window.AMpx.pago(r); } catch (_) {}
     area.innerHTML = '<div class="pg-box"><div class="pg-ok">' + CHECK + '</div><div style="font-size:18px;font-weight:700;color:#111827;margin-bottom:6px">Pagamento aprovado!</div><div style="font-size:13.5px;color:#4B5563">Liberando seu acesso…</div></div>';
     if (o.onPago) setTimeout(function () { o.onPago(r); }, 1200);
   }
