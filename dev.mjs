@@ -10,7 +10,7 @@ const pub = path.join(raiz, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json',
   '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.ico': 'image/x-icon' };
-const REWRITES = { '/up': '/base' };
+const REWRITES = { '/up': '/base', '/oferta': '/base' };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');

@@ -11,6 +11,10 @@
     {
       "source": "/up",
       "destination": "/base"
+    },
+    {
+      "source": "/oferta",
+      "destination": "/base"
     }
   ],
   "headers": [
@@ -41,7 +45,7 @@
       ]
     },
     {
-      "source": "/(base|up|upsell)",
+      "source": "/(base|up|oferta|upsell)",
       "headers": [
         {
           "key": "X-Robots-Tag",

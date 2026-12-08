@@ -164,6 +164,8 @@ button,input,select{font-family:inherit}
 .meios .mp{display:flex;align-items:center;gap:7px;background:#009EE3;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.01em;padding:6px 12px;border-radius:999px}
 .meios .mp svg{flex-shrink:0}
 .meios .sep{width:1px;height:22px;background:#E3E6EC}
+.oferta-volta{background:#FFF7E6;border:1.5px dashed #F59E0B;border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:center;color:#7C4A03;font-size:13.5px;line-height:1.4}
+.oferta-volta b{display:block;font-size:15px;margin-bottom:2px;color:#92400E}
 </style>
 </head>
 <body>
@@ -186,6 +188,7 @@ button,input,select{font-family:inherit}
 </div>
 
 <section id="step-form">
+  <div class="oferta-volta hidden" id="oferta-volta"><b>🎁 Espera! Liberamos uma condição especial só pra você</b><span>Seu acesso sai por <strong>R$ 7,90</strong> — válido só nesta página.</span></div>
 
   <div class="card">
     <h2>Seu pedido</h2>
@@ -304,8 +307,8 @@ button,input,select{font-family:inherit}
 <script src="/js/pagar.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const PLAN = (location.pathname.indexOf('/up') === 0 ? 'upgrade' : 'basico');
-const PRECO_PADRAO = { basico: 9.90, upgrade: 14.90, bump: 12.90, bump2: 11.90 };
+const PLAN = location.pathname.indexOf('/oferta') === 0 ? 'promo' : (location.pathname.indexOf('/up') === 0 ? 'upgrade' : 'basico');
+const PRECO_PADRAO = { basico: 9.90, upgrade: 14.90, promo: 7.90, bump: 12.90, bump2: 11.90 };
 const MEMORIA = 'am_pg_' + PLAN;
 const P = new URLSearchParams(location.search);
 let CFG=null, topTimer=null;
@@ -337,6 +340,23 @@ $('f-cpf').addEventListener('input', e=>e.target.value=Pagar.mascaraCpf(e.target
 function precoBump(n){ return CFG ? CFG.bumps[n===2?'bump2':'bump'] : PRECO_PADRAO[n===2?'bump2':'bump']; }
 function precoBase(){ return CFG ? CFG.produto.preco : PRECO_PADRAO[PLAN]; }
 function totalAtual(){ return Math.round((precoBase() + ($('bump-chk').checked ? precoBump(1) : 0) + ($('bump2-chk').checked ? precoBump(2) : 0)) * 100) / 100; }
+
+if (PLAN === 'promo') {
+  $('oferta-volta').classList.remove('hidden');
+  $('produtoPreco').textContent = fmt(PRECO_PADRAO.promo);
+  $('descPct').textContent = '-74%';
+  toggleBump();
+} else {
+  let armado = false;
+  const armar = () => { if (armado) return; armado = true; try { history.pushState({ am: 1 }, '', location.href); } catch(_){} };
+  ['pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, armar, { once: true, passive: true, capture: true }));
+  addEventListener('popstate', () => {
+    if (!armado) return;
+    if (!$('step-pagar').classList.contains('hidden')) { try { history.pushState({ am: 1 }, '', location.href); } catch(_){} return; }
+    const q = new URLSearchParams(location.search); q.delete('paid');
+    location.replace('/oferta' + (q.toString() ? '?' + q.toString() : ''));
+  });
+}
 
 let viu = false;
 Pagar.carregar(PLAN).then(c=>{

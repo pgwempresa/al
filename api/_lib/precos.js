@@ -3,6 +3,7 @@ export const PRECOS = {
   planos: {
     basico:  { nome: 'Amor Maduro — Acesso',            preco: 9.90,  precoOriginal: 29.90 },
     upgrade: { nome: 'Amor Maduro — Acesso + Destaque', preco: 14.90, precoOriginal: 49.90 },
+    promo:   { nome: 'Amor Maduro — Acesso',            preco: 7.90,  precoOriginal: 29.90 },
   },
   bumps: {
     bump:  { nome: 'Mensagem Perfeita Personalizada', preco: 12.90 },
@@ -22,7 +23,7 @@ export function calcularPedido(b = {}) {
     const p = PRECOS.produtos[b.produto];
     return { total: p.preco, etapa: p.etapa, itens: [{ id: b.produto, nome: p.nome, preco: p.preco }] };
   }
-  const plano = b.plano === 'upgrade' ? 'upgrade' : 'basico';
+  const plano = b.plano === 'upgrade' || b.plano === 'promo' ? b.plano : 'basico';
   const base = PRECOS.planos[plano];
   const itens = [{ id: plano, nome: base.nome, preco: base.preco }];
   if (b.bump === true)  itens.push({ id: 'bump',  nome: PRECOS.bumps.bump.nome,  preco: PRECOS.bumps.bump.preco });

@@ -845,7 +845,7 @@ function retomarFunil() {
   let interno = false;
   try { interno = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward' || (document.referrer && new URL(document.referrer).host === location.host); } catch (_) {}
   const destino = interno ? null : (lerGuardado('am_aberto') || lerGuardado('am_volta'));
-  if (destino && /^\/(base|up|upsell)(\?|$)/.test(destino.url || '')) {
+  if (destino && /^\/(base|up|oferta|upsell)(\?|$)/.test(destino.url || '')) {
     track('Funil_Retomado', { para: destino.url.split('?')[0] });
     location.replace(destino.url);
     return true;

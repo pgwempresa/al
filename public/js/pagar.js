@@ -80,7 +80,7 @@
     return fetch(url, corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : { cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._http = r.status; return d; }); });
   }
-  function carregar(plano) { return api('/api/config?p=' + (plano === 'upgrade' ? 'upgrade' : 'basico')); }
+  function carregar(plano) { return api('/api/config?p=' + (plano === 'upgrade' || plano === 'promo' ? plano : 'basico')); }
 
   function parar() { sessao++; clearInterval(estado.poll); clearInterval(estado.timer); estado.poll = estado.timer = null; }
 
